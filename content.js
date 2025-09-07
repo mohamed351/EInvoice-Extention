@@ -1,6 +1,8 @@
 (() => {
   let buttonAdded = false;
 
+
+
   function addDownloadButton() {
     if (buttonAdded) return;
 
@@ -64,10 +66,85 @@ function getToken() {
 }
 function buildDialogHTML() {
   return $(`
-     <dialog id="formDialog" style="border: none; border-radius: 12px; padding: 0; box-shadow: 0 20px 50px rgba(0,0,0,0.3); max-width: 500px; width: 90%;">
+    <style>
+    .form-control{
+    
+      display: block;
+      width: 100%;
+      padding: 0.375rem 0.75rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #212529;
+      background-color: #fff;
+      background-clip: padding-box;
+      border: 1px solid #ced4da;
+      border-radius: 0.25rem;
+      transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+     }
+     .form-group{
+  
+      margin:1rem;
+
+     }
+    .custom-box {
+      background: linear-gradient(135deg,#fff 0%, #04adcc 50%, #262e82 100%);
+      color: white;
+      padding: 1.5rem;
+      margin: 0;
+      border-radius: 12px 12px 0 0;
+    }
+      .button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10rem;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: 0.15rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  outline:none;
+  border:none;
+}
+.button:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #262E82;
+  border-radius: 10rem;
+  z-index: -2;
+}
+.button:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background-color: #04ADCC;
+  transition: all 0.3s;
+  border-radius: 10rem;
+  z-index: -1;
+}
+.button:hover {
+  color: #fff;
+}
+.button:hover:before {
+  width: 100%;
+}
+
+    </style>
+     <dialog id="formDialog" style="border: none; border-radius: 12px; padding: 0; box-shadow: 0 20px 50px rgba(0,0,0,0.3); max-width: 900px; width: 90%;">
            
-                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; margin: 0; border-radius: 12px 12px 0 0;">
-                    <h3> Hello This a free helper</h3>
+                <div class="custom-box">
+                    
+                    <img width="200" src="https://www.arab-computers.com/wp-content/uploads/2024/06/Arab-Computers-CMYK_Horizontal-Logo-Coloured-copy.png" />
+                   
                 </div>
                 <div style="padding: 1.5rem;">
                     <div class='form-group'>
@@ -101,15 +178,15 @@ function buildDialogHTML() {
                     </select>
                     </div>
 
-                    <div>
+                    <div class="form-group">
                         <label> From Date <label>
-                        <input type="date" id="fromDate" />
+                        <input class="form-control" type="date" id="fromDate" />
 
                     </div>
 
-                      <div>
+                      <div class="form-group">
                         <label> To Date <label>
-                        <input type="date" id="toDate" />
+                        <input class="form-control" type="date" id="toDate" />
 
                     </div>
 
@@ -120,9 +197,9 @@ function buildDialogHTML() {
 
                 </div>
                 <div style="padding: 1rem 1.5rem 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
-                <button id="download-excel" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px;"> Download Excel </button>
-                <button id="download-pdfs" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px;"> Download PDF </button>
-                    <button type="button" onclick="document.getElementById('formDialog').close()" style="background: #95a5a6; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px;">Cancel</button>
+                <button id="download-excel" class="button" > Download Excel </button>
+                <button id="download-pdfs"  class="button"> Download PDF </button>
+                    <button type="button" class="button" onclick="document.getElementById('formDialog').close()" >Cancel</button>
                 </div>
           
         </dialog>
@@ -195,7 +272,7 @@ $(document).on("click", "#download-pdfs", async function () {
   }
 
   downloadPDFsAsZip(exportedData, getToken(), "all_pdf.zip");
-
+  //  document.getElementById("app-status").innerText = "";
   console.log(exportedData);
 });
 
@@ -222,7 +299,7 @@ async function downloadPDF(uuid, token) {
     );
 
     if (!response.ok) {
-      document.getElementById("app-status").innerText =
+     
         "Failed to fetch PDF: " + response.status;
       throw new Error("Failed to fetch PDF: " + response.status);
     }
@@ -263,6 +340,7 @@ async function downloadPDFsAsZip(uuids, token, zipFileName = "invoices.zip") {
       const zip = new JSZip();
 
       // Download all PDFs
+      document.getElementById("")
       const downloadPromises = uuids.map(async (uuid, index) => {
         try {
           console.log(`Downloading ${index + 1}/${uuids.length}: ${uuid}`);
@@ -277,6 +355,7 @@ async function downloadPDFsAsZip(uuids, token, zipFileName = "invoices.zip") {
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
           }
+         document.getElementById("app-status").innerText = `${index} - Successfully Fetched ${uuid}`
 
           const arrayBuffer = await response.arrayBuffer();
 
