@@ -1,17 +1,28 @@
 {
   "manifest_version": 3,
   "name": "ETA Invoicing Helper",
-  "description": "Extension that runs on https://invoicing.eta.gov.eg/documents to add helpers or automation.",
-  "version": "1.0.0",
-  "permissions": ["storage", "tabs", "scripting"],
-  "host_permissions": ["https://invoicing.eta.gov.eg/*"],
+  "description": "Bulk export ETA e-invoices and e-receipts to Excel, PDF, JSON, XML and HTML, look up taxpayers, and analyse invoices on a dashboard.",
+  "version": "2.3.2",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://invoicing.eta.gov.eg/*",
+    "https://preprod.invoicing.eta.gov.eg/*",
+    "https://api-portal.invoicing.eta.gov.eg/*",
+    "https://api-portal.preprod.invoicing.eta.gov.eg/*"
+  ],
   "action": {
     "default_title": "ETA Invoicing Helper",
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icons/logo16.png",
-      "48": "icons/logo48.png",
-      "128": "icons/logo128.png"
+      "16": "icons/app-16.png",
+      "32": "icons/app-32.png",
+      "48": "icons/app-48.png",
+      "128": "icons/app-128.png"
     }
   },
   "background": {
@@ -20,27 +31,70 @@
   "content_scripts": [
     {
       "matches": [
-        "https://invoicing.eta.gov.eg/documents",
-        "https://invoicing.eta.gov.eg/documents/*"
+        "https://invoicing.eta.gov.eg/*",
+        "https://preprod.invoicing.eta.gov.eg/*"
       ],
       "js": [
-        "scripts/jquery.js",
+        "src/hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://invoicing.eta.gov.eg/*",
+        "https://preprod.invoicing.eta.gov.eg/*"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "src/portal.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://invoicing.eta.gov.eg/*",
+        "https://preprod.invoicing.eta.gov.eg/*"
+      ],
+      "js": [
         "scripts/jszip.min.js",
         "scripts/pdf.js",
-        "scripts/excel.js",
+        "scripts/exceljs.min.js",
+        "viewer/model.js",
+        "viewer/brand.js",
+        "src/i18n.js",
+        "src/workbook.js",
+        "src/api.js",
+        "src/pdfmerge.js",
+        "src/exporters.js",
+        "src/print.js",
+        "src/codes.js",
+        "src/grid.js",
+        "src/ui.js",
         "content.js"
       ]
     }
   ],
   "icons": {
-    "16": "icon.png",
-    "48": "icon.png",
-    "128": "icon.png"
+    "16": "icons/app-16.png",
+    "32": "icons/app-32.png",
+    "48": "icons/app-48.png",
+    "128": "icons/app-128.png"
   },
   "web_accessible_resources": [
     {
-       "resources": ["icons/picture.png"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "icons/brand-logo.png",
+        "icons/app-32.png",
+        "viewer/model.js",
+        "viewer/brand.js",
+        "viewer/tax.js",
+        "viewer/viewer.js",
+        "viewer/viewer.css"
+      ],
+      "matches": [
+        "https://invoicing.eta.gov.eg/*",
+        "https://preprod.invoicing.eta.gov.eg/*"
+      ]
     }
   ],
   "content_security_policy": {

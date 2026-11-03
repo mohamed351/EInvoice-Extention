@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Print · ETA Helper</title>
+    <link rel="icon" href="icons/app-32.png" />
+    <link rel="stylesheet" href="viewer/viewer.css" />
+    <style>
+      body { background: #e9edf4; }
+      .print-wrap { max-width: 1000px; margin: 20px auto; display: grid; gap: 20px; padding: 0 16px; }
+      .print-wrap .ev-doc { background: #fff; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+      .print-pdf { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+      .print-msg { text-align: center; color: #5b6478; padding: 40px; }
+      @media print {
+        body { background: #fff; }
+        .print-wrap { margin: 0; padding: 0; gap: 0; max-width: none; }
+        .print-wrap .ev-doc { box-shadow: none; border-radius: 0; break-after: page; padding: 0; }
+        .print-wrap .ev-doc:last-child { break-after: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"><p class="print-msg">Loading…</p></div>
+    <script src="viewer/model.js"></script>
+    <script src="viewer/brand.js"></script>
+    <script src="viewer/viewer.js"></script>
+    <script src="print.js"></script>
+  </body>
+</html>
